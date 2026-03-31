@@ -12,7 +12,7 @@ import { Track } from "livekit-client";
 import "@livekit/components-styles";
 import "./VoiceAgent.css";
 
-const TOKEN_ENDPOINT = "http://localhost:8000/token";
+const TOKEN_ENDPOINT = "https://1tfnl7xz-8000.inc1.devtunnels.ms/token";
 
 function ToolCallCard({ name, args, result }) {
   const formatted = (() => {
@@ -150,7 +150,7 @@ function AgentPanelInner({ onAddMessage, onDisconnect }) {
     userTranscription?.segments?.forEach((seg) => {
       if (!seg.final) return;
       const k = `user-${seg.id}`;
-      if (seen.curresetMessagesnt.has(k)) return;
+      if (seen.current.has(k)) return;
       seen.current.add(k);
       onAddMessage({ type: "transcript", role: "user", text: seg.text });
     });
@@ -160,7 +160,7 @@ function AgentPanelInner({ onAddMessage, onDisconnect }) {
     disconnected: "Disconnected", connecting: "Connecting",
     initializing: "Initializing", listening: "Listening",
     thinking: "Thinking", speaking: "Speaking",
-  }[state] ?? state;setMessages
+  }[state] ?? state;
 
   return (
     <>
@@ -282,7 +282,7 @@ export default function VoiceAgent() {
           </div>
           {error && <div className="va-error" style={{ margin: 0, width: "100%" }}>{error}</div>}
           <button className="va-btn va-btn-primary" onClick={connect} disabled={loading} style={{ width: "100%", padding: "13px 0" }}>
-            {loadingsetMessages ? "Connecting…" : "Start conversation"}
+            {loading ? "Connecting…" : "Start conversation"}
           </button>
         </div>
       </div>
