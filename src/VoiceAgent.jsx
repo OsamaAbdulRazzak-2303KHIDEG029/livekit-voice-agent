@@ -214,28 +214,50 @@ function RoomListener({ onToolCall, onCartUpdate }) {
       let msg;
       try { msg = JSON.parse(new TextDecoder().decode(payload)); }
       catch { return; }
+      // 🔍 Log every raw event
+      console.log(`📡 [LiveKit] ${msg.type}`, msg);
 
       switch (msg.type) {
         case "tool_call":
+          console.group(`🔧 tool_call → ${msg.name}()`);
+          console.log('args:', msg.arguments);
+          console.groupEnd();
           onToolCall({ type: "tool", name: msg.name,
                        args: msg.arguments, result: null, id: msg.id });
           break;
         case "tool_result":
+          console.group(`✅ tool_result → ${msg.name}`);
+          console.log('result:', msg.result);
+          console.groupEnd();
           onToolCall({ type: "tool_result", id: msg.id, result: msg.result });
           break;
         case "menuCommand":
+          console.group(`🍽️ menuCommand`);
+          console.log('items:', msg.items);
+          console.groupEnd();
           window.dispatchEvent(new CustomEvent("menuCommand", { detail: msg }));
           break;
         case "cartUpdated":
+          console.group(`🛒 cartUpdated`);
+          console.log('cart:', msg.cart);
+          console.log('summary:', msg.summary);
+          console.groupEnd();
           onCartUpdate(msg.cart ?? [], msg.summary ?? {});
           break;
         case "cartCommand":
+          console.log(`📋 ${msg.type}`, msg);
           window.dispatchEvent(new CustomEvent("cartCommand", { detail: msg }));
           break;
         case "orderPlaced":
+          console.group(`🎉 orderPlaced`);
+          console.log('order_id:', msg.order_id);
+          console.log('items:', msg.items);
+          console.log('total:', msg.total_amount);
+          console.groupEnd();
           window.dispatchEvent(new CustomEvent("orderPlaced", { detail: msg }));
           break;
         case "showReceipt":
+          console.log(`📋 ${msg.type}`, msg);
           window.dispatchEvent(new CustomEvent("showReceipt", { detail: msg }));
           break;
         default:
